@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Teddy Day 🧸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to bottom,#c9a06a,#f2d1a0);
+    height:100vh;
+    overflow:hidden;
+    color:#4a2f1a;
+}
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    transition:transform .6s ease,opacity .6s ease;
+}
+.hidden{
+    transform:translateX(100%);
+    opacity:0;
+}
+h1{font-size:32px;margin-bottom:10px;}
+p{font-size:18px;max-width:520px;line-height:1.7;}
+
+button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+    background:#4a2f1a;
+    color:#fff;
+}
+
+/* 🧸 Floating teddies */
+.teddy{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    animation:fall linear infinite;
+    pointer-events:none;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const herName = "Vaish";
+
+/* Teddy Day Message */
+const teddyMsg = `
+They say teddy bears are meant to be hugged…
+soft, warm, and comforting.
+
+But honestly,
+jab bhi tum thodi si upset hoti ho,
+ya mujhe daant rahi hoti ho —
+tum tab bhi itni cute lagti ho
+ki mann karta hai bas hug kar loon 🧸
+
+Tumhari flaws,
+tumhari aadatein,
+tumhara gussa —
+sab kuch milke tumhe tum banata hai.
+
+Aur mere liye,
+tum hi meri favourite comfort ho.
+
+Happy Teddy Day, Vaish 🧸❤️
+`;
+</script>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+    <h1>Hey <span id="n1"></span> 🧸</h1>
+    <p>Tap karo… aaj thoda sa soft hai 😌</p>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="s2">
+    <p>
+        Agar tum teddy hoti na,<br>
+        toh main tumhe har din hug karta ✨
+    </p>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen hidden" id="s3">
+    <p id="teddyText"></p>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen hidden" id="s4">
+    <h1>For you 🧸💖</h1>
+    <p>
+        Jab bhi duniya heavy lage,<br>
+        main hoon — teddy ki tarah 🫶
+    </p>
+    <button onclick="end()">Always here for you ❤️</button>
+</div>
+
+<script>
+document.getElementById("n1").innerText = herName;
+document.getElementById("teddyText").innerText = teddyMsg;
+
+/* Tap navigation */
+let current = 1;
+document.body.addEventListener("click",()=>{
+    if(current < 4){
+        document.getElementById("s"+current).classList.add("hidden");
+        current++;
+        document.getElementById("s"+current).classList.remove("hidden");
+    }
+});
+
+/* End */
+function end(){
+    document.body.innerHTML =
+    "<h1 style='text-align:center;margin-top:40vh;'>Happy Teddy Day 🧸❤️<br>Come here, virtual hug 🤍</h1>";
+}
+
+/* Floating teddies */
+setInterval(()=>{
+    const t=document.createElement("div");
+    t.className="teddy";
+    t.innerText="🧸";
+    t.style.left=Math.random()*100+"vw";
+    t.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),6000);
+},350);
+</script>
+
+</body>
+</html>
